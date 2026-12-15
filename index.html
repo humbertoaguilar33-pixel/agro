@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AGRO Don Mario | Soluciones para el campo</title>
+<style>
+:root{
+  --bg:#fbfaf5; --surface:#f0efe3; --ink:#1d2a20; --muted:#55645a;
+  --green:#1f4d33; --leaf:#7aa63a; --hero:#173d2b; --hero-ink:#f6f5ea; --line:#d9d8c6;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#121a15; --surface:#1b261f; --ink:#ecefe6; --muted:#a6b3a8;
+    --green:#a9d46a; --leaf:#8cc04a; --hero:#0d1f15; --hero-ink:#f3f4ea; --line:#2b3a2f; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121a15; --surface:#1b261f; --ink:#ecefe6; --muted:#a6b3a8;
+  --green:#a9d46a; --leaf:#8cc04a; --hero:#0d1f15; --hero-ink:#f3f4ea; --line:#2b3a2f; color-scheme:dark;
+}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.65}
+h1,h2,h3,.logo,nav,.btn{font-family:"Trebuchet MS",Verdana,sans-serif}
+a:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
+
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:18px 7%;border-bottom:1px solid var(--line)}
+.logo{font-size:28px;font-weight:700;color:var(--green);letter-spacing:.5px}
+.logo span{color:var(--leaf)}
+.logo{display:block;line-height:0}
+.logo-img{height:60px;width:auto;display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo-img{background:#fff;border-radius:8px;padding:4px 10px}}
+:root[data-theme="dark"] .logo-img{background:#fff;border-radius:8px;padding:4px 10px}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+nav a:hover{color:var(--leaf)}
+
+.hero{background:var(--hero);color:var(--hero-ink);padding:96px 8% 90px;position:relative;overflow:hidden}
+/* hero slideshow */
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.4s ease}
+.slide.on{opacity:1}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(15,55,34,.9),rgba(15,55,34,.45) 70%,rgba(15,55,34,.3))}
+.dots{position:absolute;left:8%;bottom:24px;z-index:2;display:flex;gap:10px}
+.dots button{width:12px;height:12px;border-radius:50%;border:2px solid #f6f5ea;background:transparent;cursor:pointer;padding:0}
+.dots button.on{background:#f6f5ea}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}}
+.hero-in{max-width:680px;position:relative;z-index:2}
+.hero h1{font-size:clamp(38px,7vw,64px);line-height:1.08;margin-bottom:18px}
+.hero p{font-size:20px;max-width:520px;opacity:.92}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-block;padding:14px 28px;border-radius:8px;text-decoration:none;font-weight:700;border:2px solid var(--leaf)}
+.btn.main{background:var(--leaf);color:#12230f}
+.btn.alt{color:var(--hero-ink)}
+.btn:hover{filter:brightness(1.08)}
+
+section{padding:70px 8%}
+h2{font-size:clamp(26px,4vw,34px);color:var(--green);margin-bottom:14px}
+.lead{max-width:640px;color:var(--muted);margin-bottom:34px}
+
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cat{padding:30px 26px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:-1px -1px 0 0}
+.cat .ic{font-size:34px;margin-bottom:10px}
+.cat h3{color:var(--green);font-size:20px;margin-bottom:6px}
+.cat p{color:var(--muted);font-size:16px}
+
+.cat-btn{display:block;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer;transition:background .2s}
+.cat-btn:hover,.cat-btn:focus-visible{background:var(--surface)}
+.cat-btn .ic,.cat-btn .t,.cat-btn .d,.cat-btn .more{display:block}
+.cat-btn .t{font-family:"Trebuchet MS",Verdana,sans-serif;font-weight:700;color:var(--green);font-size:20px;margin-bottom:6px}
+.cat-btn .d{color:var(--muted);font-size:16px}
+.cat-btn .more{margin-top:14px;font-family:"Trebuchet MS",Verdana,sans-serif;font-weight:700;color:var(--green);font-size:15px}
+dialog.catalog{width:min(94vw,860px)!important}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:16px}
+.pitem{text-align:center;display:flex;flex-direction:column;gap:6px}
+.pitem .ph{aspect-ratio:3/4;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pitem .ph img{width:100%;height:100%;object-fit:contain}
+.pitem .noimg{font-size:40px}
+.pitem b{font-family:"Trebuchet MS",Verdana,sans-serif;font-size:15px;line-height:1.25}
+.pitem .note{color:var(--green);font-size:13px;line-height:1.3}
+.pitem a{font-family:"Trebuchet MS",Verdana,sans-serif;font-size:13px;font-weight:700;color:var(--green);text-decoration:none}
+.pitem a:hover{text-decoration:underline}
+dialog.catalog{border:0;border-radius:14px;padding:0;width:min(92vw,680px);max-height:88vh;overflow:auto;background:var(--bg);color:var(--ink);margin:auto}
+dialog.catalog::backdrop{background:rgba(10,25,15,.65)}
+.cat-head{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg)}
+.cat-head h3{font-size:20px;color:var(--green);margin:0}
+.cat-close{border:1px solid var(--line);background:transparent;color:var(--ink);width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer}
+.cat-body{padding:24px 22px 28px}
+.prod{display:flex;gap:28px;align-items:center;justify-content:center;flex-wrap:wrap}
+.prod figure{margin:0;width:100%;max-width:300px;text-align:center}
+.prod img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line)}
+.prod figcaption{margin-top:14px;font-family:"Trebuchet MS",Verdana,sans-serif;font-weight:700;font-size:17px;line-height:1.4;color:var(--green)}
+.prod .info{max-width:300px}
+.prod .info h4{font-family:"Trebuchet MS",Verdana,sans-serif;font-size:24px;color:var(--ink);margin-bottom:6px}
+.prod .info p{color:var(--muted);margin-bottom:18px}
+.about{background:var(--surface)}
+.about p{max-width:680px}
+
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:34px}
+.vals h3{font-size:19px;color:var(--green);margin-bottom:6px}
+.vals p{color:var(--muted)}
+
+.contact{background:var(--hero);color:var(--hero-ink)}
+.contact h2{color:#c9ec8a}
+.contact ul{list-style:none;margin:18px 0 26px}
+.contact li{margin:8px 0}
+.note{font-size:14px;opacity:.7}
+
+footer{padding:24px 8%;text-align:center;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+
+@media (max-width:700px){
+  header{justify-content:center}
+  nav{justify-content:center;gap:16px}
+  .hero{padding:64px 7% 60px}
+  section{padding:48px 7%}
+}
+
+
+/* ===== AGRO DON MARIO · UI ESPACIAL ===== */
+:root, :root[data-theme="dark"], :root[data-theme="light"]{
+ --bg:#070f17;--surface:#0c1b25;--ink:#edf8f4;--muted:#a8c3c5;
+ --green:#a3f6ce;--leaf:#7de6a7;--hero:#071722;--hero-ink:#f4fff9;--line:rgba(150,238,210,.21);
+ color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070f17;--surface:#0c1b25;--ink:#edf8f4;--muted:#a8c3c5;--green:#a3f6ce;--leaf:#7de6a7;--hero:#071722;--hero-ink:#f4fff9;--line:rgba(150,238,210,.21)}}
+html{scroll-padding-top:100px}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;background:radial-gradient(ellipse at 12% 16%,rgba(35,109,103,.18),transparent 34%),radial-gradient(ellipse at 90% 60%,rgba(35,78,135,.16),transparent 40%),#070f17;background-attachment:fixed}
+h1,h2,h3,.logo,nav,.btn,.cat-btn .t,.cat-btn .more,.pitem b,.pitem a{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:30;background:rgba(6,17,27,.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(143,246,211,.19);box-shadow:0 8px 34px rgba(0,0,0,.2);padding:12px 7%}
+.logo-img{height:58px;background:white;border-radius:13px;padding:5px 12px;box-shadow:0 0 22px rgba(125,230,167,.16)}
+nav a{color:#d7eee8;letter-spacing:.02em;transition:color .2s,text-shadow .2s}
+nav a:hover{color:#9bffd4;text-shadow:0 0 16px rgba(125,230,167,.5)}
+.hero{min-height:520px;display:flex;align-items:center;isolation:isolate;padding:100px 8% 105px;background:#081722}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(3,12,23,.92) 0%,rgba(5,23,32,.75) 48%,rgba(7,23,32,.30) 100%),radial-gradient(ellipse at 75% 30%,rgba(49,178,156,.18),transparent 55%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.34;background-image:radial-gradient(circle,rgba(203,255,241,.9) .7px,transparent 1px);background-size:41px 41px;mask-image:linear-gradient(90deg,transparent,black)}
+.hero-in{max-width:760px;z-index:3}
+.hero h1{font-size:clamp(40px,6.5vw,76px);font-weight:800;letter-spacing:-.045em;line-height:1.06;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+.hero p{color:#d6eae5;opacity:1;font-size:clamp(17px,2vw,21px)}
+.btn{border-radius:999px;padding:13px 26px;transition:transform .2s,box-shadow .2s,background .2s;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.btn:hover{transform:translateY(-3px);filter:none;box-shadow:0 12px 30px rgba(79,226,168,.24)}
+.btn.main{background:linear-gradient(135deg,#9ff8c7,#53dcb5);border-color:transparent;color:#08231c}
+.btn.alt{background:rgba(8,34,42,.45);border:1px solid rgba(158,250,218,.58);backdrop-filter:blur(12px)}
+section{position:relative;padding:84px 8%}
+section h2{font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-.035em;color:#c4ffe4}
+.lead{color:#b6d1d0;font-size:17px}
+#categorias{background:linear-gradient(180deg,rgba(12,37,46,.5),rgba(7,15,23,0))}
+.cats{border:0;border-radius:0;overflow:visible;gap:18px;grid-template-columns:repeat(auto-fit,minmax(235px,1fr))}
+.cat,.cat-btn{margin:0;border:1px solid rgba(147,238,213,.18);border-radius:22px;padding:28px 24px;background:linear-gradient(145deg,rgba(23,58,67,.75),rgba(9,25,39,.83));box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 12px 30px rgba(0,0,0,.14);backdrop-filter:blur(14px);transition:transform .25s,border-color .25s,box-shadow .25s,background .25s}
+.cat-btn:hover,.cat-btn:focus-visible{transform:translateY(-6px);border-color:rgba(136,255,202,.65);background:linear-gradient(145deg,rgba(26,75,75,.94),rgba(10,33,48,.96));box-shadow:0 14px 38px rgba(41,190,146,.14),inset 0 1px 0 rgba(255,255,255,.1)}
+.cat-btn .ic{font-size:38px;filter:drop-shadow(0 0 10px rgba(118,234,178,.25))}
+.cat-btn .t,.cat h3{color:#d2ffe8;font-size:19px}
+.cat-btn .d,.cat p{color:#b3cdca;font-size:15px}
+.cat-btn .more{color:#8cf5bf}
+.about{background:linear-gradient(120deg,rgba(17,48,59,.9),rgba(9,25,40,.86));border-block:1px solid var(--line)}
+.vals{gap:18px}
+.vals>div{padding:28px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(140deg,rgba(20,54,65,.6),rgba(8,23,36,.72))}
+.vals h3{color:#c4ffe4}
+.contact{background:radial-gradient(ellipse at 85% 25%,rgba(37,135,115,.35),transparent 55%),linear-gradient(130deg,#071b28,#092a30);border-top:1px solid var(--line)}
+.contact h2{color:#c4ffe4}
+footer{background:#060f18;border-top:1px solid var(--line)}
+dialog.catalog{background:#0b1b26;color:#e9faf4;border:1px solid rgba(157,246,211,.35);border-radius:24px;box-shadow:0 28px 90px rgba(0,0,0,.65)}
+dialog.catalog::backdrop{background:rgba(1,9,16,.82);backdrop-filter:blur(7px)}
+.cat-head{background:rgba(13,34,44,.96);backdrop-filter:blur(12px)}
+.cat-head h3{color:#b9ffda}
+.cat-close{background:rgba(255,255,255,.07);color:#eafff5}
+.pitem{border:1px solid rgba(157,246,211,.16);border-radius:16px;padding:10px;background:rgba(255,255,255,.035)}
+.pitem .ph{background:#fff;border:0;border-radius:12px}
+.pitem a,.pitem .note,.prod figcaption{color:#a5f8cb}
+.prod img{background:#fff}
+.dots button{border-color:#a5f8cb}.dots button.on{background:#a5f8cb}
+@media(max-width:700px){header{padding:12px 5%}.logo-img{height:49px}nav{gap:12px}nav a{font-size:13px}.hero{min-height:450px;padding:72px 7%}.hero::before{background:linear-gradient(90deg,rgba(3,12,23,.9),rgba(3,12,23,.53))}section{padding:58px 6%}.cats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.cat-btn{padding:20px 16px;border-radius:17px}.cat-btn .t{font-size:17px}.cat-btn .d{font-size:14px}.cat-btn .ic{font-size:30px}.vals>div{padding:22px}}
+@media(max-width:380px){.cats{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.btn,.cat-btn{transition:none}.btn:hover,.cat-btn:hover{transform:none}}
+
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#inicio"><img class="logo-img" src="assets/0a6fb9847e0e3806.webp" alt="AGRO Don Mario"></a>
+  <nav>
+    <a href="#categorias">Categorías</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#compromiso">Compromiso</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<div class="hero" id="inicio">
+    <div class="slide on" style="background-image:url(assets/4a80fd139a1eecce.jpg)"></div>
+    <div class="slide" style="background-image:url(assets/44341889fc9e29d4.jpg)"></div>
+    <div class="slide" style="background-image:url(assets/e7acd523cf9d440a.jpg)"></div>
+    <div class="slide" style="background-image:url(assets/d1fcef117c9f0cc5.jpg)"></div>
+    <div class="slide" style="background-image:url(assets/661080ee64b2163d.jpg)"></div>
+    <div class="slide" style="background-image:url(assets/f108bc7f5d79aafc.jpg);background-position:center"></div>
+  <div class="hero-in">
+    <h1>Soluciones para el campo</h1>
+    <p>Atención profesional e información clara para productores y agricultores de nuestra comunidad.</p>
+    <div class="btns">
+      <a class="btn main" href="https://wa.me/525573778931" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+      <a class="btn alt" href="#categorias">Ver categorías</a>
+    </div>
+  </div>
+  <div class="dots" id="dots" aria-label="Fotos"></div>
+</div>
+
+<section id="categorias">
+  <h2>Lo que manejamos</h2>
+  <p class="lead">Toca una categoría para ver los productos que manejamos y pregúntanos por el que necesites.</p>
+  <div class="cats">
+    <button class="cat cat-btn" type="button" data-cat="Fertilizantes"><span class="ic">🌿</span><span class="t">Fertilizantes</span><span class="d">Nutrición vegetal para que tu cultivo crezca fuerte.</span><span class="more">Ver catálogo (25) →</span></button>
+    <button class="cat cat-btn" type="button" data-cat="Herbicidas"><span class="ic">🌱</span><span class="t">Herbicidas</span><span class="d">Control de maleza para cuidar tu parcela.</span><span class="more">Ver catálogo (1) →</span></button>
+    <button class="cat cat-btn" type="button" data-cat="Fungicidas"><span class="ic">🛡️</span><span class="t">Fungicidas</span><span class="d">Manejo de hongos que afectan tus plantas.</span><span class="more">Ver catálogo (10) →</span></button>
+    <button class="cat cat-btn" type="button" data-cat="Bactericidas"><span class="ic">🦠</span><span class="t">Bactericidas</span><span class="d">Manejo de bacterias que afectan tus cultivos.</span><span class="more">Ver catálogo (3) →</span></button>
+    <button class="cat cat-btn" type="button" data-cat="Insecticidas"><span class="ic">🌾</span><span class="t">Insecticidas</span><span class="d">Protección contra plagas en todas sus etapas.</span><span class="more">Ver catálogo (15) →</span></button>
+    <button class="cat cat-btn" type="button" data-cat="Bioestimulantes"><span class="ic">🍃</span><span class="t">Bioestimulantes</span><span class="d">Impulsan el desarrollo de la planta y su resistencia al estrés.</span><span class="more">Ver catálogo (5) →</span></button>
+    <button class="cat cat-btn" type="button" data-cat="Reguladores de crecimiento"><span class="ic">🪴</span><span class="t">Reguladores de crecimiento</span><span class="d">Productos que ayudan a regular el crecimiento y el desarrollo de tus cultivos.</span><span class="more">Ver catálogo (9) →</span></button>
+    <button class="cat cat-btn" type="button" data-cat="Coadyuvantes"><span class="ic">💧</span><span class="t">Coadyuvantes</span><span class="d">Productos que se mezclan con otros insumos para mejorar su aplicación.</span><span class="more">Ver catálogo (3) →</span></button>
+    <button class="cat cat-btn" type="button" data-cat="Mejoradores de suelo"><span class="ic">🌍</span><span class="t">Mejoradores de suelo</span><span class="d">Productos para mejorar las condiciones del suelo.</span><span class="more">Ver catálogo (1) →</span></button>
+    <button class="cat cat-btn" type="button" data-cat="Otros"><span class="ic">📦</span><span class="t">Otros</span><span class="d">Otros productos para el campo.</span><span class="more">Ver catálogo (1) →</span></button>
+  </div>
+</section>
+
+<section class="about" id="nosotros">
+  <h2>¿Quiénes somos?</h2>
+  <p>AGRO Don Mario es un negocio dedicado al sector agrícola. Nuestro propósito es darte atención profesional, información confiable y un trato cercano, porque conocemos el trabajo del campo.</p>
+</section>
+
+<section id="compromiso">
+  <h2>Nuestro compromiso</h2>
+  <div class="vals">
+    <div><h3>Responsabilidad</h3><p>Promovemos el conocimiento y el respeto al medio ambiente.</p></div>
+    <div><h3>Información clara</h3><p>Priorizamos datos claros y el cumplimiento de la normativa.</p></div>
+    <div><h3>Atención cercana</h3><p>Te escuchamos y te atendemos con trato profesional.</p></div>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <h2>Contáctanos</h2>
+  <p>Estamos para atenderte.</p>
+  <ul>
+    <li>📍 Ubicación: Calle Alarcón Norte, La Purísima Concepción, Totolapan, Morelos</li>
+    <li>📱 WhatsApp: 55 7377 8931</li>
+  </ul>
+  <a class="btn main" href="https://wa.me/525573778931" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+  
+</section>
+
+<dialog class="catalog" id="catdlg" aria-labelledby="catt">
+  <div class="cat-head"><h3 id="catt">Catálogo</h3><button class="cat-close" type="button" aria-label="Cerrar">✕</button></div>
+  <div class="cat-body"><div class="pgrid" id="pgrid"></div></div>
+</dialog>
+
+<footer>© 2026 AGRO Don Mario. Todos los derechos reservados.</footer>
+
+<script>
+(function(){
+  var s=document.querySelectorAll('.slide'),d=document.getElementById('dots'),i=0,t;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  s.forEach(function(_,k){var b=document.createElement('button');b.setAttribute('aria-label','Foto '+(k+1));
+    b.onclick=function(){go(k);start()};d.appendChild(b)});
+  var bs=d.querySelectorAll('button');
+  function go(n){s[i].classList.remove('on');bs[i].classList.remove('on');i=n;s[i].classList.add('on');bs[i].classList.add('on')}
+  function start(){clearInterval(t);if(!reduce)t=setInterval(function(){go((i+1)%s.length)},5000)}
+  bs[0].classList.add('on');start();
+})();
+</script>
+<script>
+(function(){
+  var CAT={"Bactericidas": [["Intermicin 500", "n3", ""], ["Kasumin", "n6", ""], ["Kasu-Bio Max", "n11", ""]], "Fertilizantes": [["Foli-Grow", "p4", ""], ["Maxiphos", "p5", ""], ["Growdfeed", "p6", ""], ["QF Calcio", "p13", ""], ["Biozinc", "p14", ""], ["Grossi", "p16", ""], ["Bayfolan", "p23", ""], ["Ergion", "p25", ""], ["Ruter AA", "p34", ""], ["Ferrum", "p37", ""], ["Zinc 10", "p42", ""], ["Manganeso 10", "p43", ""], ["Hidro-CA-B 10L", "p46", ""], ["Foliar 12-24-30 10L", "p47", ""], ["Nitrofoska", "p48", ""], ["Haifa Bonus", "p49", ""], ["Super Plus 0-30-60 10L", "p50", ""], ["Fertirriego Engorde 10l", "p51", ""], ["Foliar 12-24-30 5L", "p52", ""], ["Super Plus 0-30-60 5L", "p53", ""], ["Fertirriego Engorde 5L", "p54", ""], ["Hidro-CA-B 5L", "p55", ""], ["Germi Supra", "n17", ""], ["Germi Max", "n18", ""], ["Germi Phos", "n19", ""]], "Herbicidas": [["Nisrut", "p33", ""]], "Fungicidas": [["Avalon", "p9", ""], ["Skyrobin", "", ""], ["Byocas", "p11", ""], ["Cobre Control", "p18", ""], ["Interguzan 3030", "p39", ""], ["Rally", "n4", ""], ["Titlekey", "n8", ""], ["Twinstar Xtra", "n9", ""], ["Promyl", "n10", ""], ["Frienbee Xtra", "n13", ""]], "Insecticidas": [["Tlaguicontrol", "p20", ""], ["Pistol", "p26", ""], ["Spurio", "p27", ""], ["Duo", "p28", ""], ["Malation 1000", "p29", ""], ["Delta Agricola", "p30", ""], ["Biotoxam", "p31", ""], ["Dagger", "p32", ""], ["Lannate", "n2", ""], ["Obara", "n5", ""], ["Foley", "n7", ""], ["Ovi Neem Max", "n12", ""], ["Minatrin", "n14", ""], ["Agga", "n15", ""], ["Ovi-Control", "n20", ""]], "Bioestimulantes": [["BioALG", "p7", ""], ["Glutech", "p12", ""], ["Acido Salicilico", "p44", ""], ["Speedy Grow", "p56", "Promueve el brote, aumenta el tamaño y mejora la calidad de tu nopal"], ["Aminoácidos", "n16", ""]], "Reguladores de crecimiento": [["Fito-Humus", "p2", ""], ["Forti-Plus", "p3", ""], ["Super Foli-Plus 250ml", "p8", ""], ["Agrophon", "p15", ""], ["Auxichem 250 ml", "p17", ""], ["Bionare", "p24", ""], ["Gibiotin", "p38", ""], ["Firmex", "p40", ""], ["Super Foli-Plus 1L", "sfp1l", ""]], "Coadyuvantes": [["Bioko", "p35", ""], ["Sintens One", "p36", ""], ["Surfare", "surfare", ""]], "Mejoradores de suelo": [["Fulvix 80", "p45", ""]], "Otros": [["Hidrogel", "p41", ""]]};
+  var PH={"p2": "assets/96e77fad882197a3.jpg", "p3": "assets/dfeef42bc06d85dd.jpg", "p4": "assets/f169d2f43b601afe.jpg", "p5": "assets/550682ff40c48f4e.jpg", "p6": "assets/9b7ad88003e6210c.jpg", "p7": "assets/80dc8d82469b22a9.jpg", "p8": "assets/f3b69d7afc032534.jpg", "p9": "assets/fc939aac0c182c84.jpg", "p11": "assets/62c1d316881e3e74.jpg", "p12": "assets/b4209910b0579421.jpg", "p13": "assets/2e317fcc66e16911.jpg", "p14": "assets/33ac2a030f11d141.jpg", "p15": "assets/a8dafc35ca495543.jpg", "p16": "assets/1e0d1a562f69ee99.jpg", "p17": "assets/761e851040e163bb.jpg", "p18": "assets/512de169384734af.jpg", "p20": "assets/6ffb19be209ddbda.jpg", "p23": "assets/b80ff223a706c45a.jpg", "p24": "assets/0f7688b4662879cd.jpg", "p25": "assets/266635c5bc00f32d.jpg", "p26": "assets/fa7a376110ea0864.jpg", "p27": "assets/2c5b98c7e61dfc6a.jpg", "p28": "assets/1c9375837ce5d0bc.jpg", "p29": "assets/3e7fcff36e8c9b2e.jpg", "p30": "assets/484315b5ce7373ad.jpg", "p31": "assets/dede223ddf64ce0f.jpg", "p32": "assets/1685c93dbb3c5b5a.jpg", "p33": "assets/8f9f81bf364f4fe4.jpg", "p34": "assets/bcf0487fcaa2760e.jpg", "p35": "assets/dc83daddc7d4a8f5.jpg", "p36": "assets/6d2055d4f94e1d30.jpg", "p37": "assets/ea50599bbbc0a861.jpg", "p38": "assets/1995a97dad74ccd6.jpg", "p39": "assets/3624e97b9d840ee8.jpg", "p40": "assets/e61da2ba93bfbfd8.jpg", "p41": "assets/d63aa9991de78ca0.jpg", "p42": "assets/93adc764b67fbd4d.jpg", "p43": "assets/9c6b937826ee9e16.jpg", "p44": "assets/210f4c51801bdc7e.jpg", "p45": "assets/de6b88b3bc674ff8.jpg", "p46": "assets/db6d70d88bc86b5f.jpg", "p47": "assets/eccfb783ab82a306.jpg", "p48": "assets/4a26d384f645e8c5.jpg", "p49": "assets/ab4722cf93aee158.jpg", "p50": "assets/b05efbb6416cb805.jpg", "p51": "assets/b6f74f7d8199b0bd.jpg", "p52": "assets/dbd2eb61fe1190f8.jpg", "p53": "assets/f53c5a99b4e9a1cd.jpg", "p54": "assets/89e0f09760d6f01a.jpg", "p55": "assets/ca097676adbf0f0c.jpg", "p56": "assets/2fdebba0ad1bae2c.jpg", "sfp1l": "assets/7d9e3b1519a93a98.jpg", "surfare": "assets/f1dd49797c94a919.jpg", "n2": "assets/34a90990dbecfdcf.jpg", "n3": "assets/856dea076c42e9c6.jpg", "n4": "assets/58969a10899a8838.jpg", "n5": "assets/b0272f435a792829.jpg", "n6": "assets/8175bafb245d42a0.jpg", "n7": "assets/1c85f7a6006136be.jpg", "n8": "assets/b770cbd3413f9871.jpg", "n9": "assets/3ac08aa5b716dda5.jpg", "n10": "assets/d24d20460eeeba9a.jpg", "n11": "assets/3330b708be215075.jpg", "n12": "assets/c9ee5bc622a37b62.jpg", "n13": "assets/c7a6ef7a6dff9bb9.jpg", "n14": "assets/e8eb7fba47357d60.jpg", "n15": "assets/a21ee597745d133a.jpg", "n16": "assets/1bb6d889bbd3f86f.jpg", "n17": "assets/0e2b1c6c59c4a74b.jpg", "n18": "assets/5cc8280078e3fac5.jpg", "n19": "assets/2c37c64e9d937aad.jpg", "n20": "assets/29a5f3e87f3c28f2.jpg"};
+  var dlg=document.getElementById("catdlg"),T=document.getElementById("catt"),G=document.getElementById("pgrid");
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  document.querySelectorAll("[data-cat]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var c=b.getAttribute("data-cat"),list=CAT[c]||[];
+      T.textContent="Catálogo: "+c;
+      G.innerHTML=!list.length?'<p style="grid-column:1/-1;color:var(--muted)">Por ahora no tenemos productos publicados en esta categoría. Escríbenos por WhatsApp y te decimos qué tenemos disponible.</p><a style="grid-column:1/-1;font-weight:700;color:var(--green)" href="https://wa.me/525573778931?text='+encodeURIComponent("Hola, quiero información sobre "+c)+'" target="_blank" rel="noopener">Preguntar por WhatsApp</a>':list.map(function(p){
+        var im=p[1]&&PH[p[1]];
+        return '<div class="pitem"><div class="ph">'+(im?'<img src="'+im+'" loading="lazy" decoding="async" alt="'+esc(p[0])+'">':'<span class="noimg">🌱</span>')+'</div><b>'+esc(p[0])+'</b>'+(p[2]?'<p class="note">'+esc(p[2])+'</p>':'')+'<a href="https://wa.me/525573778931?text='+encodeURIComponent("Hola, me interesa "+p[0])+'" target="_blank" rel="noopener">Preguntar por WhatsApp</a></div>';
+      }).join("");
+      dlg.showModal();dlg.scrollTop=0;
+    });
+  });
+  dlg.querySelector(".cat-close").addEventListener("click",function(){dlg.close()});
+  dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+})();
+</script>
+</body>
+</html>
